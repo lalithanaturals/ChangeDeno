@@ -127,6 +127,7 @@
           <option value="kurmannapalem">Kurmannapalem</option>
           <option value="owner">Admin</option>
         </select>
+        <span id="cloudSyncStatus" title="Cloud sync status" onclick="pullStateFromCloud()" style="cursor:pointer;font-size:11px;font-weight:700;color:#e2e8f0;white-space:nowrap">… Syncing</span>
         <button id="adminToggleBtn" type="button" onclick="toggleAdminLogin()" class="flex items-center space-x-1.5 bg-emerald-900/80 hover:bg-emerald-800 px-2.5 py-1 sm:py-1.5 rounded-lg border border-emerald-700/50 text-xs text-white font-semibold">
           <i class="fa-solid fa-lock text-emerald-400 text-xs" id="adminToggleIcon"></i>
           <span id="adminToggleLabel">Admin</span>
@@ -1448,15 +1449,34 @@
     const CLOUD_SYNC_URL = 'https://script.google.com/macros/s/AKfycby1kw_vD60m-3s-X95saFzgOY9PrfLQgtnc0YDRJtFmYDiZ57aQiZdS-f9fmCrLSN4-cQ/exec';
     let cloudPushTimer = null, cloudPullBusy = false;
 
+    // Cloud safety: this device only uploads on top of the cloud version it
+    // last loaded or saved ("base"). Until it has loaded the cloud copy at
+    // least once it never uploads, so a blank/new device can't wipe the shared
+    // data. If another device saved first, the server refuses the upload and
+    // this device reloads the cloud copy.
+    const LOCKER_BASE_KEY = 'lalitha_locker_cloud_base';
+    function lockerCloudBase() { const v = Number(localStorage.getItem(LOCKER_BASE_KEY)); return v > 0 ? v : 0; }
+    function setLockerCloudBase(v) { try { if (v) localStorage.setItem(LOCKER_BASE_KEY, String(v)); } catch (e) {} }
+    let cloudPushChain = Promise.resolve();
     function pushStateToCloud() {
       clearTimeout(cloudPushTimer);
       cloudPushTimer = setTimeout(() => {
-        const shared = Object.assign({}, appState);
-        delete shared.role; delete shared.isAdminAuthenticated;
-        fetch(CLOUD_SYNC_URL, {
-          method: 'POST', mode: 'no-cors', headers: { 'Content-Type': 'application/json' },
-          body: JSON.stringify({ type: 'cash_locker', id: 'main', state: shared, updatedAt: appState.updatedAt })
-        }).catch(err => console.error('Cloud push failed', err));
+        if (!lockerCloudBase()) { pullStateFromCloud(true); return; } // never synced yet → load cloud first
+        cloudPushChain = cloudPushChain.then(() => {
+          const shared = Object.assign({}, appState);
+          delete shared.role; delete shared.isAdminAuthenticated;
+          const upd = appState.updatedAt;
+          return fetch(CLOUD_SYNC_URL, {
+            method: 'POST', headers: { 'Content-Type': 'text/plain;charset=utf-8' },
+            body: JSON.stringify({ type: 'cash_locker', id: 'main', state: shared, updatedAt: upd, baseUpdatedAt: lockerCloudBase() })
+          }).then(r => r.json()).then(res => {
+            if (res && res.ok) { setLockerCloudBase(res.updatedAt || upd); setSyncStatus('ok'); }
+            else if (res && res.conflict) {
+              setSyncStatus('conflict');
+              pullStateFromCloud(true).then(() => alert('Another device saved newer locker data, so this screen has been refreshed with it.\n\nPlease check your last entry — if it is missing, enter it again.'));
+            } else { setSyncStatus('error'); }
+          }).catch(err => { console.error('Cloud push failed', err); setSyncStatus('error'); });
+        });
       }, 1200);
     }
 
@@ -1473,19 +1493,35 @@
       renderAllViews();
     }
 
-    function pullStateFromCloud() {
-      if (cloudPullBusy) return;
-      cloudPullBusy = true;
-      fetch(CLOUD_SYNC_URL + '?type=cash_locker')
+    function setSyncStatus(st) {
+      const el = document.getElementById('cloudSyncStatus');
+      if (!el) return;
+      const t = new Date().toLocaleTimeString('en-IN', { hour: '2-digit', minute: '2-digit' });
+      const map = { ok: ['✓ Synced ' + t, '#a7f3d0'], error: ['⚠ Offline — not synced', '#fecaca'], conflict: ['↻ Reloaded newer data', '#fde68a'], loading: ['… Syncing', '#e2e8f0'] };
+      const m = map[st] || map.loading;
+      el.textContent = m[0]; el.style.color = m[1];
+    }
+
+    // force = adopt the cloud copy even if this device's copy looks newer
+    // (used for never-synced devices and after a refused upload).
+    function pullStateFromCloud(force) {
+      if (cloudPullBusy) return cloudPullBusy;
+      cloudPullBusy = fetch(CLOUD_SYNC_URL + '?type=cash_locker&t=' + Date.now())
         .then(r => r.json())
         .then(data => {
-          if (data && data.found && data.state && (Number(data.updatedAt) || 0) > (Number(appState.updatedAt) || 0)) {
-            adoptState(data.state, Number(data.updatedAt));
+          if (!(data && data.found && data.state)) { setSyncStatus('ok'); return; }
+          const cloudAt = Number(data.updatedAt) || 0;
+          const neverSynced = !lockerCloudBase();
+          if (force || neverSynced || cloudAt > (Number(appState.updatedAt) || 0)) {
+            adoptState(data.state, cloudAt);
             try { localStorage.setItem('lalitha_cash_app_data_v1.3', JSON.stringify(appState)); } catch (e) {}
           }
+          setLockerCloudBase(cloudAt);
+          setSyncStatus('ok');
         })
-        .catch(err => console.error('Cloud pull failed', err))
+        .catch(err => { console.error('Cloud pull failed', err); setSyncStatus('error'); })
         .finally(() => { cloudPullBusy = false; });
+      return cloudPullBusy;
     }
 
     // another tab of this site saved → reload now
