@@ -1435,7 +1435,9 @@
     });
 
     function saveState() {
+      const __newTx = (appState.transactions || []).filter(t => t && !t.ts && !t.tsUnknown);
       stampNewEntries(appState);
+      if (__newTx.length) setTimeout(() => { try { emailNewLockerEntries(__newTx); } catch (e) { console.error('Entry email', e); } }, 0);
       appState.updatedAt = Date.now();
       localStorage.setItem('lalitha_cash_app_data_v1.3', JSON.stringify(appState));
       pushStateToCloud();
@@ -2678,6 +2680,51 @@
       w.document.close();
       w.focus();
       setTimeout(() => w.print(), 300);
+    }
+
+    // ===================== ENTRY EMAILS =====================
+    // Vendor change, branch transfer (when approved — one email for both
+    // stores), Record Cash In and Record Cash Out are emailed to the owner
+    // right after they are saved on this device.
+    function emailNewLockerEntries(list) {
+      const sent = {};
+      list.forEach(t => {
+        const kind = aeEntryKind(t);
+        let label, direction = Number(t.amount) < 0 ? 'out' : 'in', storeLine, balances = [];
+        const bKey = lockerResolveBranchKey(t.branch) || String(t.branch || '').toLowerCase();
+        const nm = k => String(k || '').charAt(0).toUpperCase() + String(k || '').slice(1);
+        if (kind === 'VENDOR') { label = 'Vendor Change Received'; direction = 'in'; storeLine = nm(bKey); }
+        else if (kind === 'CASH_IN') { label = 'Cash In'; storeLine = nm(bKey); }
+        else if (kind === 'CASH_OUT') { label = 'Cash Out'; storeLine = nm(bKey); }
+        else if (kind === 'TRANSFER') {
+          const base = String(t.refId || '').replace(/-(OUT|IN)$/, '');
+          if (sent[base]) return;
+          sent[base] = true;
+          const tr = (appState.transfers || []).find(x => x.refId === base) || {};
+          const from = tr.fromBranch || (direction === 'out' ? bKey : ''), to = tr.toBranch || (direction === 'in' ? bKey : '');
+          label = 'Branch Transfer'; direction = 'move'; storeLine = nm(from) + ' → ' + nm(to);
+          [from, to].forEach(k => { if (k && appState.branches && appState.branches[k]) balances.push({ store: nm(k), balance: calcBranchTotal(k) }); });
+        } else return;
+        if (!balances.length && appState.branches && appState.branches[bKey]) balances.push({ store: nm(bKey), balance: calcBranchTotal(bKey) });
+        const map = t.denoms || {};
+        const rows = DENOM_CONFIG.filter(d => Number(map[d.key]) > 0).map(d => ({ label: '₹' + d.label, qty: Number(map[d.key]), amount: Number(map[d.key]) * d.val }));
+        const extra = [];
+        if (kind === 'VENDOR') {
+          const v = (appState.vendorPayments || []).find(x => x.refId === t.refId);
+          if (v) { extra.push(['Vendor', v.vendorName || '']); if (v.paymentMethod) extra.push(['Paid by', v.paymentMethod]); }
+        }
+        const when = t.ts ? new Date(t.ts) : new Date();
+        const payload = {
+          kindLabel: label, direction, refId: kind === 'TRANSFER' ? String(t.refId).replace(/-(OUT|IN)$/, '') : t.refId,
+          store: nm(bKey), storeLine, handler: t.handler || '', category: t.category || '', remarks: t.remarks || '', extra,
+          when: when.toLocaleDateString('en-GB') + ' ' + when.toLocaleTimeString('en-IN', { hour: '2-digit', minute: '2-digit' }),
+          denominations: rows, amount: Math.abs(Number(t.amount) || 0), balances
+        };
+        Promise.resolve().then(() => reportRPC('locker_entry_email', payload)).then(res => {
+          if (res && res.ok && typeof showAppToast === 'function') showAppToast('📧 ' + label + ' emailed.');
+          if (!(res && res.ok)) console.error('Entry email not sent', res);
+        }).catch(err => console.error('Entry email error', err));
+      });
     }
 
     function renderWarnings() {
