@@ -1,7 +1,8 @@
 {
-  "version": "v1.5.2",
+  "version": "v1.6.0",
   "date": "04/12/2026",
   "notes": [
-    "The LN logo in the top-left of the header is now the new locker icon (click it to go to the Dashboard)."
+    "Liquid Glass is now the default theme for every user on every device.",
+    "Anyone can still switch to Classic from the Theme menu on their own device; Revert to default brings back Liquid Glass."
   ]
 }

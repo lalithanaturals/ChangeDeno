@@ -243,7 +243,7 @@
     #cdUpdate .later { background: #f1f5f9; color: #334155; } #cdUpdate .go { background: #059669; color: #fff; }
     html.glass #cdUpdate .box { background: linear-gradient(135deg, rgba(255,255,255,.88), rgba(255,255,255,.66)); -webkit-backdrop-filter: blur(22px) saturate(180%); backdrop-filter: blur(22px) saturate(180%); }
 </style>
-  <script>try { if (localStorage.getItem('ln_cash_theme') === 'glass') document.documentElement.classList.add('glass'); var a = localStorage.getItem('ln_cash_anim'); if (a === 'off' || a === 'subtle') document.documentElement.classList.add('anim-' + a); } catch (e) {}</script>
+  <script>try { if (localStorage.getItem('ln_cash_theme') !== 'classic') document.documentElement.classList.add('glass'); var a = localStorage.getItem('ln_cash_anim'); if (a === 'off' || a === 'subtle') document.documentElement.classList.add('anim-' + a); } catch (e) {}</script>
 </head>
 <body class="bg-slate-100 font-sans text-slate-800 antialiased min-h-screen flex flex-col">
   <!-- Opening animation: the locker opens to show cash and coins (tap to skip) -->
@@ -311,7 +311,7 @@
           <div>
             <div class="flex items-center space-x-2">
               <h1 class="text-base sm:text-lg font-bold tracking-wide uppercase leading-none">LALITHA NATURALS</h1>
-              <span id="appVerBadge" onclick="cdShowWhatsNew()" title="Version — click for what's new" class="bg-emerald-800 text-emerald-200 text-[10px] font-mono px-1.5 py-0.5 rounded font-bold border border-emerald-600">v1.5.2</span>
+              <span id="appVerBadge" onclick="cdShowWhatsNew()" title="Version — click for what's new" class="bg-emerald-800 text-emerald-200 text-[10px] font-mono px-1.5 py-0.5 rounded font-bold border border-emerald-600">v1.6.0</span>
             </div>
             <p class="text-[11px] sm:text-xs text-emerald-300">Cash Change & Store Vault System</p>
           </div>
@@ -337,7 +337,7 @@
             <div class="px-3 pt-1 text-[10px] font-bold tracking-wider text-slate-400">ANIMATIONS</div>
             <div class="am-seg"><button type="button" data-anim="full" onclick="setCashAnim('full')">Full</button><button type="button" data-anim="subtle" onclick="setCashAnim('subtle')">Subtle</button><button type="button" data-anim="off" onclick="setCashAnim('off')">Off</button></div>
             <hr class="my-1 border-slate-100">
-            <button type="button" onclick="setCashTheme('classic', true)" class="w-full flex items-center gap-2 px-3 py-2 rounded-lg hover:bg-rose-50 text-rose-600 font-semibold"><i class="fa-solid fa-rotate-left"></i>Revert to default</button>
+            <button type="button" onclick="setCashTheme('glass', true)" class="w-full flex items-center gap-2 px-3 py-2 rounded-lg hover:bg-rose-50 text-rose-600 font-semibold"><i class="fa-solid fa-rotate-left"></i>Revert to default</button>
           </div>
         </div>
         <button id="adminToggleBtn" type="button" onclick="toggleAdminLogin()" class="flex items-center space-x-1.5 bg-emerald-900/80 hover:bg-emerald-800 px-2.5 py-1 sm:py-1.5 rounded-lg border border-emerald-700/50 text-xs text-white font-semibold">
@@ -1602,7 +1602,8 @@
   <script>
 
     /* ---------- Theme (Classic / Liquid Glass) – saved on this device ---------- */
-    function currentCashTheme() { try { return localStorage.getItem('ln_cash_theme') || 'classic'; } catch (e) { return 'classic'; } }
+    // Liquid Glass is the default for every user on every device; Classic only if chosen on this device.
+    function currentCashTheme() { try { return localStorage.getItem('ln_cash_theme') === 'classic' ? 'classic' : 'glass'; } catch (e) { return 'glass'; } }
     function currentCashAnim() { try { return localStorage.getItem('ln_cash_anim') || 'full'; } catch (e) { return 'full'; } }
     function markThemeMenu() {
       document.querySelectorAll('#themeMenu .tm-opt').forEach(b => b.classList.toggle('on', b.dataset.theme === currentCashTheme()));
@@ -1616,15 +1617,15 @@
     }
     function toggleThemeMenu(e) { if (e) e.stopPropagation(); markThemeMenu(); document.getElementById('themeMenu').classList.toggle('hidden'); }
     function setCashTheme(t, reverted) {
-      try { if (t === 'classic') localStorage.removeItem('ln_cash_theme'); else localStorage.setItem('ln_cash_theme', t); } catch (e) {}
+      try { if (t === 'glass') localStorage.removeItem('ln_cash_theme'); else localStorage.setItem('ln_cash_theme', t); } catch (e) {}
       if (reverted) setCashAnim('full');
       document.documentElement.classList.toggle('glass', t === 'glass');
       markThemeMenu();
       document.getElementById('themeMenu').classList.add('hidden');
-      if (typeof showToast === 'function') try { showToast(reverted ? 'Theme reverted to default' : (t === 'glass' ? 'Liquid Glass theme on' : 'Classic theme on')); } catch (e) {}
+      if (typeof showToast === 'function') try { showToast(reverted ? 'Theme reverted to default (Liquid Glass)' : (t === 'glass' ? 'Liquid Glass theme on' : 'Classic theme on')); } catch (e) {}
     }
     document.addEventListener('click', e => { const m = document.getElementById('themeMenu'); if (m && !m.classList.contains('hidden') && !e.target.closest('#themeMenu') && !e.target.closest('#themeBtn')) m.classList.add('hidden'); });
-    const APP_VERSION = "v1.5.2";
+    const APP_VERSION = "v1.6.0";
 
     /* ---------- Version + "Update available" popup ----------
        Every release bumps APP_VERSION here AND in version.json (same folder).
