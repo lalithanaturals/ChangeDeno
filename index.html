@@ -309,7 +309,7 @@
         </div>
       </div>
 
-      <div class="flex items-center space-x-2 sm:space-x-4 w-full sm:w-auto justify-between sm:justify-end">
+      <div class="flex flex-wrap items-center gap-2 sm:gap-4 w-full sm:w-auto justify-between sm:justify-end">
         <!-- Admin login (branch switcher removed; hidden select keeps internal role) -->
         <select id="roleSelect" class="hidden" style="display:none" aria-hidden="true" tabindex="-1">
           <option value="gajuwaka">Gajuwaka</option>
@@ -319,7 +319,7 @@
         <span id="cloudSyncStatus" title="Cloud sync status" onclick="pullStateFromCloud()" style="cursor:pointer;font-size:11px;font-weight:700;color:#e2e8f0;white-space:nowrap">… Syncing</span>
         <div class="relative">
           <button id="themeBtn" type="button" onclick="toggleThemeMenu(event)" title="Theme" class="flex items-center space-x-1.5 bg-emerald-900/80 hover:bg-emerald-800 px-2.5 py-1 sm:py-1.5 rounded-lg border border-emerald-700/50 text-xs text-white font-semibold">
-            <i class="fa-solid fa-palette text-emerald-400 text-xs"></i><span class="hidden sm:inline">Theme</span>
+            <i class="fa-solid fa-palette text-emerald-400 text-xs"></i><span>Theme</span>
           </button>
           <div id="themeMenu" class="hidden absolute right-0 mt-2 bg-white text-slate-700 rounded-xl shadow-xl border border-slate-200 p-1.5 z-50 text-xs">
             <button type="button" data-theme="classic" onclick="setCashTheme('classic')" class="tm-opt w-full flex items-center justify-between gap-3 px-3 py-2 rounded-lg hover:bg-slate-50 font-semibold"><span class="flex items-center gap-2"><span class="w-4 h-4 rounded bg-emerald-600"></span>Classic</span><i class="tm-check fa-solid fa-check"></i></button>
