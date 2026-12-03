@@ -1,0 +1,10 @@
+{
+  "version": "v1.4.0",
+  "date": "04/12/2026",
+  "notes": [
+    "Animations: opening splash, pages and cards slide in, popups pop in, buttons lift on hover.",
+    "Liquid Glass: softly drifting colour background and a glossy shine on buttons.",
+    "Theme menu: choose Animations Full, Subtle or Off.",
+    "Version number on the header badge, with an Update available popup for new versions."
+  ]
+}

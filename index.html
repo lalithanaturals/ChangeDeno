@@ -3,7 +3,7 @@
 <head>
   <meta charset="UTF-8">
   <meta name="viewport" content="width=device-width, initial-scale=1.0">
-  <title>Lalitha Naturals – Cash Change Management System v1.3</title>
+  <title>Lalitha Naturals – Cash Change Management System</title>
   <script src="https://cdn.tailwindcss.com"></script>
   <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css">
   <style>
@@ -124,10 +124,91 @@
     #themeMenu .tm-opt.on { background: #ecfdf5; color: #065f46; }
     #themeMenu .tm-opt.on .tm-check { opacity: 1; }
     #themeMenu .tm-check { opacity: 0; }
+
+    /* ================= Animations & effects (Theme menu → Animations) ================= */
+    @keyframes cdFadeUp { from { opacity: 0; transform: translateY(10px); } to { opacity: 1; transform: none; } }
+    @keyframes cdFadeIn { from { opacity: 0; } to { opacity: 1; } }
+    @keyframes cdPopIn { from { opacity: 0; transform: scale(.95) translateY(6px); } to { opacity: 1; transform: none; } }
+    @keyframes cdNavPop { 0% { transform: scale(1); } 45% { transform: scale(1.25); } 100% { transform: scale(1); } }
+    @keyframes cdLogoIn { 0% { opacity: 0; transform: scale(.55) rotate(-8deg); } 70% { transform: scale(1.06) rotate(0); } 100% { opacity: 1; transform: none; } }
+    @keyframes cdDrift { 0% { transform: translate3d(0,0,0) rotate(0deg) scale(1); } 50% { transform: translate3d(-3%,2%,0) rotate(8deg) scale(1.06); } 100% { transform: translate3d(2%,-3%,0) rotate(-6deg) scale(1.02); } }
+    @keyframes cdShine { from { transform: translateX(-130%) skewX(-20deg); } to { transform: translateX(260%) skewX(-20deg); } }
+    @keyframes cdPulse { 0%,100% { box-shadow: 0 0 0 0 rgba(16,185,129,.55); } 50% { box-shadow: 0 0 0 8px rgba(16,185,129,0); } }
+    /* pages slide in, their cards one after another */
+    [id^="tab-"]:not(.hidden) > * { animation: cdFadeUp .32s ease-out both; }
+    [id^="tab-"]:not(.hidden) > *:nth-child(2) { animation-delay: .04s; } [id^="tab-"]:not(.hidden) > *:nth-child(3) { animation-delay: .08s; }
+    [id^="tab-"]:not(.hidden) > *:nth-child(4) { animation-delay: .12s; } [id^="tab-"]:not(.hidden) > *:nth-child(n+5) { animation-delay: .16s; }
+    /* popups */
+    .fixed.inset-0.z-50:not(.hidden) { animation: cdFadeIn .2s ease-out; }
+    .fixed.inset-0.z-50:not(.hidden) > div { animation: cdPopIn .24s cubic-bezier(.2,.9,.25,1); }
+    #themeMenu:not(.hidden) { animation: cdPopIn .16s ease-out; transform-origin: top right; }
+    /* active menu icon bounce */
+    nav button.bg-emerald-50 i, aside button.bg-emerald-50 i { animation: cdNavPop .35s ease-out; }
+    /* smooth hover / press */
+    button, a, select, input, textarea { transition: background-color .2s ease, color .2s ease, border-color .2s ease, box-shadow .2s ease, transform .15s ease, opacity .2s ease; }
+    tbody tr { transition: background-color .18s ease; }
+    .bg-white.rounded-xl, .bg-white.rounded-2xl, .lg-card { transition: box-shadow .25s ease, transform .25s ease, border-color .25s ease; }
+    .bg-white.rounded-xl.shadow-sm:hover, .bg-white.rounded-2xl.shadow-sm:hover { box-shadow: 0 12px 28px -14px rgba(15,23,42,.22), 0 2px 6px -2px rgba(15,23,42,.06); }
+    button.rounded-lg:not(:disabled):hover, button.rounded-xl:not(:disabled):hover { transform: translateY(-1px); box-shadow: 0 6px 14px -6px rgba(15,23,42,.25); }
+    button.rounded-lg:not(:disabled):active, button.rounded-xl:not(:disabled):active { transform: translateY(0) scale(.97); box-shadow: none; }
+    /* opening splash */
+    #cdSplash { position: fixed; inset: 0; z-index: 90; display: flex; flex-direction: column; align-items: center; justify-content: center; background: #022c22; color: #d1fae5; transition: opacity .4s ease, transform .4s ease; }
+    #cdSplash .lg { width: 84px; height: 84px; border-radius: 22px; background: linear-gradient(135deg,#34d399,#059669); display: flex; align-items: center; justify-content: center; font-weight: 800; font-size: 30px; color: #fff; box-shadow: 0 18px 40px -12px rgba(16,185,129,.6); animation: cdLogoIn .6s cubic-bezier(.2,.9,.25,1) both; }
+    #cdSplash .tx { margin-top: 16px; font-weight: 800; letter-spacing: .08em; animation: cdFadeUp .5s .2s ease-out both; }
+    #cdSplash .sb { margin-top: 4px; font-size: 11px; letter-spacing: .3em; text-transform: uppercase; color: #6ee7b7; animation: cdFadeUp .5s .3s ease-out both; }
+    #cdSplash.out { opacity: 0; transform: scale(1.04); pointer-events: none; }
+    html.glass #cdSplash { background: radial-gradient(800px 500px at 20% 0%, #c7d2fe, transparent 60%), radial-gradient(700px 500px at 100% 100%, #fbcfe8, transparent 60%), linear-gradient(160deg,#eef2ff,#ecfeff); color: #064e3b; }
+    /* ---- Liquid Glass effects ---- */
+    html.glass body::before { content: ""; position: fixed; inset: -15%; z-index: -1; pointer-events: none;
+      background: radial-gradient(38% 32% at 22% 28%, rgba(129,140,248,.55), transparent 70%), radial-gradient(34% 30% at 78% 22%, rgba(52,211,153,.5), transparent 70%), radial-gradient(40% 34% at 60% 82%, rgba(244,114,182,.42), transparent 70%), radial-gradient(30% 26% at 15% 85%, rgba(56,189,248,.4), transparent 70%);
+      filter: blur(30px); animation: cdDrift 26s ease-in-out infinite alternate; }
+    html.glass .bg-emerald-600, html.glass .bg-rose-600, html.glass .bg-blue-600, html.glass .bg-purple-600, html.glass .bg-amber-500, html.glass .bg-slate-800, html.glass .bg-emerald-700 { position: relative; overflow: hidden; }
+    html.glass .bg-emerald-600::after, html.glass .bg-rose-600::after, html.glass .bg-blue-600::after, html.glass .bg-purple-600::after, html.glass .bg-amber-500::after, html.glass .bg-slate-800::after, html.glass .bg-emerald-700::after {
+      content: ""; position: absolute; top: 0; bottom: 0; left: 0; width: 40%; pointer-events: none; transform: translateX(-130%) skewX(-20deg);
+      background: linear-gradient(90deg, transparent, rgba(255,255,255,.45), transparent); }
+    html.glass .bg-emerald-600:hover::after, html.glass .bg-rose-600:hover::after, html.glass .bg-blue-600:hover::after, html.glass .bg-purple-600:hover::after, html.glass .bg-amber-500:hover::after, html.glass .bg-slate-800:hover::after, html.glass .bg-emerald-700:hover::after { animation: cdShine .75s ease-out; }
+    html.glass .bg-white.rounded-xl:hover, html.glass .bg-white.rounded-2xl:hover, html.glass .lg-card:hover { transform: translateY(-2px); }
+    html.glass tbody tr:hover td { background-color: rgba(255,255,255,.55); }
+    html.glass #cloudSyncStatus { text-shadow: 0 0 10px rgba(167,243,208,.5); }
+    /* Animations setting */
+    html.anim-off *, html.anim-off *::before, html.anim-off *::after { transition: none !important; animation: none !important; }
+    html.anim-off button:active, html.anim-off button:hover { transform: none !important; }
+    html.anim-subtle *, html.anim-subtle *::before, html.anim-subtle *::after { transition-duration: 90ms !important; animation-duration: 90ms !important; animation-delay: 0s !important; }
+    html.anim-subtle.glass body::before { animation: none !important; }
+    @media (prefers-reduced-motion: reduce) { *, *::before, *::after { animation: none !important; transition: none !important; } }
+    @media print { #cdSplash, #cdUpdate, html.glass body::before { display: none !important; } }
+    /* Theme menu: animation choice */
+    #themeMenu .am-seg { display: flex; gap: 4px; padding: 4px 6px 6px; }
+    #themeMenu .am-seg button { flex: 1; padding: 5px 0; border-radius: 7px; border: 1px solid #e2e8f0; font-weight: 700; font-size: 11px; background: #fff; }
+    #themeMenu .am-seg button.on { background: #059669; color: #fff; border-color: #059669; }
+    /* Version badge + update popup */
+    #appVerBadge { cursor: pointer; }
+    #appVerBadge.has-update { animation: cdPulse 1.6s ease-in-out infinite; background: #f59e0b !important; color: #fff !important; border-color: #f59e0b !important; }
+    #cdUpdate { position: fixed; inset: 0; z-index: 95; display: none; align-items: center; justify-content: center; padding: 16px; background: rgba(15,23,42,.45); -webkit-backdrop-filter: blur(4px); backdrop-filter: blur(4px); }
+    #cdUpdate.show { display: flex; animation: cdFadeIn .2s ease-out; }
+    #cdUpdate .box { width: 100%; max-width: 400px; background: #fff; border-radius: 18px; box-shadow: 0 30px 60px -20px rgba(2,44,34,.5); overflow: hidden; animation: cdPopIn .28s cubic-bezier(.2,.9,.25,1); }
+    #cdUpdate .hd { background: linear-gradient(135deg,#059669,#065f46); color: #fff; padding: 18px 20px; }
+    #cdUpdate .hd .t { font-size: 17px; font-weight: 800; } #cdUpdate .hd .v { font-size: 12px; color: #a7f3d0; margin-top: 2px; font-family: ui-monospace, monospace; }
+    #cdUpdate .bd { padding: 14px 20px; font-size: 13px; color: #334155; max-height: 46vh; overflow-y: auto; }
+    #cdUpdate .bd ul { margin: 6px 0 0 18px; list-style: disc; } #cdUpdate .bd li { margin: 4px 0; }
+    #cdUpdate .ft { display: flex; gap: 8px; justify-content: flex-end; padding: 12px 20px 18px; }
+    #cdUpdate .ft button { padding: 9px 16px; border-radius: 10px; font-weight: 700; font-size: 13px; }
+    #cdUpdate .later { background: #f1f5f9; color: #334155; } #cdUpdate .go { background: #059669; color: #fff; }
+    html.glass #cdUpdate .box { background: linear-gradient(135deg, rgba(255,255,255,.88), rgba(255,255,255,.66)); -webkit-backdrop-filter: blur(22px) saturate(180%); backdrop-filter: blur(22px) saturate(180%); }
 </style>
-  <script>try { if (localStorage.getItem('ln_cash_theme') === 'glass') document.documentElement.classList.add('glass'); } catch (e) {}</script>
+  <script>try { if (localStorage.getItem('ln_cash_theme') === 'glass') document.documentElement.classList.add('glass'); var a = localStorage.getItem('ln_cash_anim'); if (a === 'off' || a === 'subtle') document.documentElement.classList.add('anim-' + a); } catch (e) {}</script>
 </head>
 <body class="bg-slate-100 font-sans text-slate-800 antialiased min-h-screen flex flex-col">
+  <!-- Opening animation -->
+  <div id="cdSplash" class="no-print"><div class="lg">LN</div><div class="tx">LALITHA NATURALS</div><div class="sb">Cash Change &amp; Vault</div></div>
+  <!-- Update available popup -->
+  <div id="cdUpdate" class="no-print" role="dialog" aria-modal="true">
+    <div class="box">
+      <div class="hd"><div class="t"><i class="fa-solid fa-wand-magic-sparkles mr-1"></i> <span id="cdUpdTitle">Update available</span></div><div class="v" id="cdUpdVer"></div></div>
+      <div class="bd" id="cdUpdBody"></div>
+      <div class="ft"><button type="button" class="later" id="cdUpdLater" onclick="cdUpdateLater()">Later</button><button type="button" class="go" id="cdUpdGo" onclick="cdApplyUpdate()"><i class="fa-solid fa-rotate mr-1"></i> Update now</button></div>
+    </div>
+  </div>
 
   <!-- TOP HEADER NAVBAR -->
   <header class="bg-emerald-950 text-white shadow-lg sticky top-0 z-30 no-print w-full">
@@ -140,7 +221,7 @@
           <div>
             <div class="flex items-center space-x-2">
               <h1 class="text-base sm:text-lg font-bold tracking-wide uppercase leading-none">LALITHA NATURALS</h1>
-              <span class="bg-emerald-800 text-emerald-200 text-[10px] font-mono px-1.5 py-0.5 rounded font-bold border border-emerald-600">v1.3</span>
+              <span id="appVerBadge" onclick="cdShowWhatsNew()" title="Version — click for what's new" class="bg-emerald-800 text-emerald-200 text-[10px] font-mono px-1.5 py-0.5 rounded font-bold border border-emerald-600">v1.4.0</span>
             </div>
             <p class="text-[11px] sm:text-xs text-emerald-300">Cash Change & Store Vault System</p>
           </div>
@@ -162,6 +243,9 @@
           <div id="themeMenu" class="hidden absolute right-0 mt-2 bg-white text-slate-700 rounded-xl shadow-xl border border-slate-200 p-1.5 z-50 text-xs">
             <button type="button" data-theme="classic" onclick="setCashTheme('classic')" class="tm-opt w-full flex items-center justify-between gap-3 px-3 py-2 rounded-lg hover:bg-slate-50 font-semibold"><span class="flex items-center gap-2"><span class="w-4 h-4 rounded bg-emerald-600"></span>Classic</span><i class="tm-check fa-solid fa-check"></i></button>
             <button type="button" data-theme="glass" onclick="setCashTheme('glass')" class="tm-opt w-full flex items-center justify-between gap-3 px-3 py-2 rounded-lg hover:bg-slate-50 font-semibold"><span class="flex items-center gap-2"><span class="w-4 h-4 rounded" style="background:linear-gradient(135deg,#c7d2fe,#a7f3d0,#fbcfe8)"></span>Liquid Glass</span><i class="tm-check fa-solid fa-check"></i></button>
+            <hr class="my-1 border-slate-100">
+            <div class="px-3 pt-1 text-[10px] font-bold tracking-wider text-slate-400">ANIMATIONS</div>
+            <div class="am-seg"><button type="button" data-anim="full" onclick="setCashAnim('full')">Full</button><button type="button" data-anim="subtle" onclick="setCashAnim('subtle')">Subtle</button><button type="button" data-anim="off" onclick="setCashAnim('off')">Off</button></div>
             <hr class="my-1 border-slate-100">
             <button type="button" onclick="setCashTheme('classic', true)" class="w-full flex items-center gap-2 px-3 py-2 rounded-lg hover:bg-rose-50 text-rose-600 font-semibold"><i class="fa-solid fa-rotate-left"></i>Revert to default</button>
           </div>
@@ -1429,17 +1513,94 @@
 
     /* ---------- Theme (Classic / Liquid Glass) – saved on this device ---------- */
     function currentCashTheme() { try { return localStorage.getItem('ln_cash_theme') || 'classic'; } catch (e) { return 'classic'; } }
-    function markThemeMenu() { document.querySelectorAll('#themeMenu .tm-opt').forEach(b => b.classList.toggle('on', b.dataset.theme === currentCashTheme())); }
+    function currentCashAnim() { try { return localStorage.getItem('ln_cash_anim') || 'full'; } catch (e) { return 'full'; } }
+    function markThemeMenu() {
+      document.querySelectorAll('#themeMenu .tm-opt').forEach(b => b.classList.toggle('on', b.dataset.theme === currentCashTheme()));
+      document.querySelectorAll('#themeMenu .am-seg button').forEach(b => b.classList.toggle('on', b.dataset.anim === currentCashAnim()));
+    }
+    function setCashAnim(a) {
+      try { if (a === 'full') localStorage.removeItem('ln_cash_anim'); else localStorage.setItem('ln_cash_anim', a); } catch (e) {}
+      document.documentElement.classList.toggle('anim-off', a === 'off');
+      document.documentElement.classList.toggle('anim-subtle', a === 'subtle');
+      markThemeMenu();
+    }
     function toggleThemeMenu(e) { if (e) e.stopPropagation(); markThemeMenu(); document.getElementById('themeMenu').classList.toggle('hidden'); }
     function setCashTheme(t, reverted) {
       try { if (t === 'classic') localStorage.removeItem('ln_cash_theme'); else localStorage.setItem('ln_cash_theme', t); } catch (e) {}
+      if (reverted) setCashAnim('full');
       document.documentElement.classList.toggle('glass', t === 'glass');
       markThemeMenu();
       document.getElementById('themeMenu').classList.add('hidden');
       if (typeof showToast === 'function') try { showToast(reverted ? 'Theme reverted to default' : (t === 'glass' ? 'Liquid Glass theme on' : 'Classic theme on')); } catch (e) {}
     }
     document.addEventListener('click', e => { const m = document.getElementById('themeMenu'); if (m && !m.classList.contains('hidden') && !e.target.closest('#themeMenu') && !e.target.closest('#themeBtn')) m.classList.add('hidden'); });
-    const APP_VERSION = "1.3";
+    const APP_VERSION = "v1.4.0";
+
+    /* ---------- Version + "Update available" popup ----------
+       Every release bumps APP_VERSION here AND in version.json (same folder).
+       The app checks version.json on open, every 5 minutes and whenever it
+       comes back to the front; if it lists a newer version, a popup offers
+       to reload. After updating, a one-time "What's new" popup is shown. */
+    const CD_SEEN_KEY = 'ln_cash_seen_version';
+    let cdLatest = null, cdSnoozeUntil = 0;
+    function cdVerNum(v) { return String(v || '').replace(/^v/i, '').split('.').map(n => parseInt(n, 10) || 0).reduce((a, n, i) => a + n * Math.pow(1000, 2 - i), 0); }
+    function cdNotesHtml(info) {
+      const notes = (info && Array.isArray(info.notes) && info.notes.length) ? info.notes : ['Improvements and fixes.'];
+      return '<b>What’s new</b><ul>' + notes.map(n => '<li>' + String(n).replace(/</g, '&lt;') + '</li>').join('') + '</ul>' +
+        (info && info.date ? '<div style="margin-top:8px;font-size:11px;color:#94a3b8">Released ' + info.date + '</div>' : '');
+    }
+    function cdOpenPopup(title, ver, html, isUpdate) {
+      document.getElementById('cdUpdTitle').textContent = title;
+      document.getElementById('cdUpdVer').textContent = ver;
+      document.getElementById('cdUpdBody').innerHTML = html;
+      document.getElementById('cdUpdGo').style.display = isUpdate ? '' : 'none';
+      document.getElementById('cdUpdLater').textContent = isUpdate ? 'Later' : 'Close';
+      document.getElementById('cdUpdate').classList.add('show');
+    }
+    function cdUpdateLater() { document.getElementById('cdUpdate').classList.remove('show'); if (cdLatest && cdVerNum(cdLatest.version) > cdVerNum(APP_VERSION)) cdSnoozeUntil = Date.now() + 30 * 60 * 1000; }
+    function cdApplyUpdate() {
+      const v = (cdLatest && cdLatest.version) || Date.now();
+      location.replace(location.pathname + '?v=' + encodeURIComponent(v) + location.hash);
+    }
+    function cdCheckForUpdate(manual) {
+      if (location.protocol === 'file:') return Promise.resolve();
+      return fetch('version.json?t=' + Date.now(), { cache: 'no-store' }).then(r => r.ok ? r.json() : null).then(info => {
+        if (!info || !info.version) return;
+        const newer = cdVerNum(info.version) > cdVerNum(APP_VERSION);
+        if (newer) {
+          cdLatest = info;
+          const b = document.getElementById('appVerBadge');
+          if (b) { b.classList.add('has-update'); b.title = 'Update available: ' + info.version + ' — click to update'; }
+          if (manual || Date.now() > cdSnoozeUntil) cdOpenPopup('Update available', APP_VERSION + '  →  ' + info.version, cdNotesHtml(info), true);
+        } else if (manual) {
+          cdOpenPopup('You’re up to date', APP_VERSION, cdNotesHtml(info), false);
+        }
+      }).catch(() => {});
+    }
+    function cdShowWhatsNew() {
+      if (cdLatest && cdVerNum(cdLatest.version) > cdVerNum(APP_VERSION)) return cdOpenPopup('Update available', APP_VERSION + '  →  ' + cdLatest.version, cdNotesHtml(cdLatest), true);
+      cdCheckForUpdate(true);
+    }
+    document.addEventListener('DOMContentLoaded', () => {
+      // opening animation
+      const sp = document.getElementById('cdSplash');
+      if (sp) {
+        const off = document.documentElement.classList.contains('anim-off') || matchMedia('(prefers-reduced-motion: reduce)').matches;
+        setTimeout(() => { sp.classList.add('out'); setTimeout(() => sp.remove(), 450); }, off ? 0 : 750);
+      }
+      // one-time "What's new" after an update
+      let seen = null; try { seen = localStorage.getItem(CD_SEEN_KEY); } catch (e) {}
+      if (seen && cdVerNum(seen) < cdVerNum(APP_VERSION) && location.protocol !== 'file:') {
+        fetch('version.json?t=' + Date.now(), { cache: 'no-store' }).then(r => r.json()).then(info => {
+          if (info && cdVerNum(info.version) === cdVerNum(APP_VERSION)) setTimeout(() => cdOpenPopup('Updated to ' + APP_VERSION, 'Previously ' + seen, cdNotesHtml(info), false), 900);
+        }).catch(() => {});
+      }
+      try { localStorage.setItem(CD_SEEN_KEY, APP_VERSION); } catch (e) {}
+      if (location.search.indexOf('v=') !== -1) history.replaceState(null, '', location.pathname + location.hash);
+      setTimeout(() => cdCheckForUpdate(false), 2500);
+      setInterval(() => cdCheckForUpdate(false), 5 * 60 * 1000);
+      document.addEventListener('visibilitychange', () => { if (document.visibilityState === 'visible') cdCheckForUpdate(false); });
+    });
 
     const DENOM_CONFIG = [
       { key: 'n500', label: '500', val: 500 },
@@ -3048,7 +3209,7 @@
       printableArea.innerHTML = `
         <div style="width: 280px; margin: 0 auto; font-family: monospace; font-size: 11px; text-align: center; border: 1px dashed #000; padding: 12px;">
           <h2 style="font-size: 14px; font-weight: bold; margin: 0;">LALITHA NATURALS</h2>
-          <p style="font-size: 10px; margin: 2px 0 8px 0;">Cash Change System Receipt (v1.3)</p>
+          <p style="font-size: 10px; margin: 2px 0 8px 0;">Cash Change System Receipt (${APP_VERSION})</p>
           <hr style="border-top: 1px dashed #000; margin: 6px 0;">
           <div style="text-align: left;">
             <div><strong>Ref ID:</strong> ${txn.refId}</div>
