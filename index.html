@@ -98,7 +98,34 @@
     .lg-wrap tr.val td{background:#f8fafc;color:#475569;font-size:11px}
     .lg-empty{padding:28px;text-align:center;color:#94a3b8}
     .lg-note{font-size:11px;color:#64748b;padding:0 4px}
+
+    /* ================= Liquid Glass theme (Theme menu in the header) ================= */
+    html.glass body { background: radial-gradient(1100px 650px at 8% -10%, #c7d2fe 0%, transparent 60%), radial-gradient(900px 600px at 105% 8%, #a7f3d0 0%, transparent 55%), radial-gradient(900px 700px at 50% 115%, #fbcfe8 0%, transparent 60%), linear-gradient(160deg, #eef2ff 0%, #ecfeff 50%, #fdf4ff 100%) fixed !important; }
+    html.glass header { background: linear-gradient(135deg, rgba(6,78,59,.78), rgba(2,44,34,.62)) !important; -webkit-backdrop-filter: blur(20px) saturate(170%); backdrop-filter: blur(20px) saturate(170%); border-bottom: 1px solid rgba(255,255,255,.18); box-shadow: 0 8px 30px -12px rgba(2,44,34,.45) !important; }
+    html.glass .bg-white.rounded-xl, html.glass .bg-white.rounded-2xl, html.glass .lg-card {
+      background: linear-gradient(135deg, rgba(255,255,255,.74), rgba(255,255,255,.44)) !important;
+      -webkit-backdrop-filter: blur(22px) saturate(180%); backdrop-filter: blur(22px) saturate(180%);
+      border-color: rgba(255,255,255,.75) !important;
+      box-shadow: inset 0 1px 0 rgba(255,255,255,.95), inset 0 0 0 1px rgba(255,255,255,.25), 0 10px 30px -14px rgba(30,41,59,.25) !important;
+    }
+    html.glass .bg-slate-50, html.glass .bg-slate-100:not(body), html.glass .ae-field select, html.glass .ae-field input, html.glass .ae-chip, html.glass .lg-btn.light { background-color: rgba(255,255,255,.5) !important; }
+    html.glass table thead tr, html.glass thead th { background-color: rgba(255,255,255,.35) !important; }
+    html.glass tbody tr { transition: background-color .18s ease; }
+    html.glass tbody tr:hover td { background-color: rgba(255,255,255,.45); }
+    html.glass .fixed.inset-0 { background: rgba(15,23,42,.28) !important; }
+    html.glass .bg-emerald-600, html.glass .bg-rose-600, html.glass .bg-blue-600, html.glass .bg-purple-600, html.glass .bg-amber-500 {
+      background-image: linear-gradient(135deg, rgba(255,255,255,.22), rgba(255,255,255,0) 60%); box-shadow: inset 0 1px 0 rgba(255,255,255,.35), 0 6px 16px -8px rgba(15,23,42,.45) !important;
+    }
+    html.glass button, html.glass .rounded-xl { transition: transform .18s ease, box-shadow .2s ease, background-color .2s ease; }
+    html.glass .bg-white.rounded-xl:hover { box-shadow: inset 0 1px 0 rgba(255,255,255,.95), 0 16px 34px -16px rgba(30,41,59,.32) !important; }
+    @media print { html.glass body { background: #fff !important; } }
+    /* Theme menu */
+    #themeMenu { min-width: 190px; }
+    #themeMenu .tm-opt.on { background: #ecfdf5; color: #065f46; }
+    #themeMenu .tm-opt.on .tm-check { opacity: 1; }
+    #themeMenu .tm-check { opacity: 0; }
 </style>
+  <script>try { if (localStorage.getItem('ln_cash_theme') === 'glass') document.documentElement.classList.add('glass'); } catch (e) {}</script>
 </head>
 <body class="bg-slate-100 font-sans text-slate-800 antialiased min-h-screen flex flex-col">
 
@@ -128,6 +155,17 @@
           <option value="owner">Admin</option>
         </select>
         <span id="cloudSyncStatus" title="Cloud sync status" onclick="pullStateFromCloud()" style="cursor:pointer;font-size:11px;font-weight:700;color:#e2e8f0;white-space:nowrap">… Syncing</span>
+        <div class="relative">
+          <button id="themeBtn" type="button" onclick="toggleThemeMenu(event)" title="Theme" class="flex items-center space-x-1.5 bg-emerald-900/80 hover:bg-emerald-800 px-2.5 py-1 sm:py-1.5 rounded-lg border border-emerald-700/50 text-xs text-white font-semibold">
+            <i class="fa-solid fa-palette text-emerald-400 text-xs"></i><span class="hidden sm:inline">Theme</span>
+          </button>
+          <div id="themeMenu" class="hidden absolute right-0 mt-2 bg-white text-slate-700 rounded-xl shadow-xl border border-slate-200 p-1.5 z-50 text-xs">
+            <button type="button" data-theme="classic" onclick="setCashTheme('classic')" class="tm-opt w-full flex items-center justify-between gap-3 px-3 py-2 rounded-lg hover:bg-slate-50 font-semibold"><span class="flex items-center gap-2"><span class="w-4 h-4 rounded bg-emerald-600"></span>Classic</span><i class="tm-check fa-solid fa-check"></i></button>
+            <button type="button" data-theme="glass" onclick="setCashTheme('glass')" class="tm-opt w-full flex items-center justify-between gap-3 px-3 py-2 rounded-lg hover:bg-slate-50 font-semibold"><span class="flex items-center gap-2"><span class="w-4 h-4 rounded" style="background:linear-gradient(135deg,#c7d2fe,#a7f3d0,#fbcfe8)"></span>Liquid Glass</span><i class="tm-check fa-solid fa-check"></i></button>
+            <hr class="my-1 border-slate-100">
+            <button type="button" onclick="setCashTheme('classic', true)" class="w-full flex items-center gap-2 px-3 py-2 rounded-lg hover:bg-rose-50 text-rose-600 font-semibold"><i class="fa-solid fa-rotate-left"></i>Revert to default</button>
+          </div>
+        </div>
         <button id="adminToggleBtn" type="button" onclick="toggleAdminLogin()" class="flex items-center space-x-1.5 bg-emerald-900/80 hover:bg-emerald-800 px-2.5 py-1 sm:py-1.5 rounded-lg border border-emerald-700/50 text-xs text-white font-semibold">
           <i class="fa-solid fa-lock text-emerald-400 text-xs" id="adminToggleIcon"></i>
           <span id="adminToggleLabel">Admin</span>
@@ -1388,6 +1426,19 @@
 
   <!-- JAVASCRIPT APP CORE -->
   <script>
+
+    /* ---------- Theme (Classic / Liquid Glass) – saved on this device ---------- */
+    function currentCashTheme() { try { return localStorage.getItem('ln_cash_theme') || 'classic'; } catch (e) { return 'classic'; } }
+    function markThemeMenu() { document.querySelectorAll('#themeMenu .tm-opt').forEach(b => b.classList.toggle('on', b.dataset.theme === currentCashTheme())); }
+    function toggleThemeMenu(e) { if (e) e.stopPropagation(); markThemeMenu(); document.getElementById('themeMenu').classList.toggle('hidden'); }
+    function setCashTheme(t, reverted) {
+      try { if (t === 'classic') localStorage.removeItem('ln_cash_theme'); else localStorage.setItem('ln_cash_theme', t); } catch (e) {}
+      document.documentElement.classList.toggle('glass', t === 'glass');
+      markThemeMenu();
+      document.getElementById('themeMenu').classList.add('hidden');
+      if (typeof showToast === 'function') try { showToast(reverted ? 'Theme reverted to default' : (t === 'glass' ? 'Liquid Glass theme on' : 'Classic theme on')); } catch (e) {}
+    }
+    document.addEventListener('click', e => { const m = document.getElementById('themeMenu'); if (m && !m.classList.contains('hidden') && !e.target.closest('#themeMenu') && !e.target.closest('#themeBtn')) m.classList.add('hidden'); });
     const APP_VERSION = "1.3";
 
     const DENOM_CONFIG = [
