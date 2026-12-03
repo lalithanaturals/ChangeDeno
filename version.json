@@ -1,8 +1,7 @@
 {
-  "version": "v1.5.1",
+  "version": "v1.5.2",
   "date": "04/12/2026",
   "notes": [
-    "New app icon: the open locker with notes and coins, on the browser tab, the phone home screen and the installed app.",
-    "The app can now be installed (Add to Home Screen / Install app) with its own name and icon."
+    "The LN logo in the top-left of the header is now the new locker icon (click it to go to the Dashboard)."
   ]
 }
