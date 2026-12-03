@@ -1,0 +1,30 @@
+{
+ "name": "Lalitha Naturals – Cash Change",
+ "short_name": "Cash Change",
+ "description": "Cash Change & Store Vault System",
+ "start_url": "./",
+ "scope": "./",
+ "display": "standalone",
+ "background_color": "#022c22",
+ "theme_color": "#064e3b",
+ "icons": [
+  {
+   "src": "icon-192.png",
+   "sizes": "192x192",
+   "type": "image/png",
+   "purpose": "any"
+  },
+  {
+   "src": "icon-512.png",
+   "sizes": "512x512",
+   "type": "image/png",
+   "purpose": "any"
+  },
+  {
+   "src": "icon-maskable-512.png",
+   "sizes": "512x512",
+   "type": "image/png",
+   "purpose": "maskable"
+  }
+ ]
+}

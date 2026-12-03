@@ -1,8 +1,8 @@
 {
-  "version": "v1.5.0",
+  "version": "v1.5.1",
   "date": "04/12/2026",
   "notes": [
-    "New opening animation: the locker's dial spins, the door swings open and shows bundles of notes and stacks of coins, with a few coins jumping out.",
-    "Tap anywhere on the opening animation to skip it."
+    "New app icon: the open locker with notes and coins, on the browser tab, the phone home screen and the installed app.",
+    "The app can now be installed (Add to Home Screen / Install app) with its own name and icon."
   ]
 }
