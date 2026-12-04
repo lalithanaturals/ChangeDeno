@@ -311,7 +311,7 @@
           <div>
             <div class="flex items-center space-x-2">
               <h1 class="text-base sm:text-lg font-bold tracking-wide uppercase leading-none">LALITHA NATURALS</h1>
-              <span id="appVerBadge" onclick="cdShowWhatsNew()" title="Version — click for what's new" class="bg-emerald-800 text-emerald-200 text-[10px] font-mono px-1.5 py-0.5 rounded font-bold border border-emerald-600">v1.6.0</span>
+              <span id="appVerBadge" onclick="cdShowWhatsNew()" title="Version — click for what's new" class="bg-emerald-800 text-emerald-200 text-[10px] font-mono px-1.5 py-0.5 rounded font-bold border border-emerald-600">v1.6.1</span>
             </div>
             <p class="text-[11px] sm:text-xs text-emerald-300">Cash Change & Store Vault System</p>
           </div>
@@ -1625,7 +1625,7 @@
       if (typeof showToast === 'function') try { showToast(reverted ? 'Theme reverted to default (Liquid Glass)' : (t === 'glass' ? 'Liquid Glass theme on' : 'Classic theme on')); } catch (e) {}
     }
     document.addEventListener('click', e => { const m = document.getElementById('themeMenu'); if (m && !m.classList.contains('hidden') && !e.target.closest('#themeMenu') && !e.target.closest('#themeBtn')) m.classList.add('hidden'); });
-    const APP_VERSION = "v1.6.0";
+    const APP_VERSION = "v1.6.1";
 
     /* ---------- Version + "Update available" popup ----------
        Every release bumps APP_VERSION here AND in version.json (same folder).
@@ -2738,7 +2738,7 @@
               <div>${t.refId}</div>
               <div class="text-[10px] text-slate-400 font-normal">${t.date}</div>
             </td>
-            <td class="p-2 font-sans"><span class="px-2 py-0.5 text-[10px] rounded font-bold ${isPlus ? 'bg-emerald-100 text-emerald-800' : 'bg-slate-200 text-slate-800'}">${t.type}</span></td>
+            <td class="p-2 font-sans"><span class="px-2 py-0.5 text-[10px] rounded font-bold ${isPlus ? 'bg-emerald-100 text-emerald-800' : 'bg-slate-200 text-slate-800'}">${(typeof AE_KIND_LABEL !== 'undefined' && AE_KIND_LABEL[aeEntryKind(t)]) || t.type || 'Entry'}</span></td>
             <td class="p-2 capitalize font-semibold text-slate-700 font-sans">${t.branch}</td>
             <td class="p-2 text-right font-black font-mono ${isPlus ? 'text-emerald-700' : 'text-slate-900'}">${isPlus ? '+' : ''}₹${Math.abs(t.amount).toLocaleString('en-IN')}</td>
           </tr>

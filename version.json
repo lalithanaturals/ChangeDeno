@@ -1,8 +1,7 @@
 {
-  "version": "v1.6.0",
+  "version": "v1.6.1",
   "date": "04/12/2026",
   "notes": [
-    "Liquid Glass is now the default theme for every user on every device.",
-    "Anyone can still switch to Classic from the Theme menu on their own device; Revert to default brings back Liquid Glass."
+    "Recent Cash Entries on the Dashboard now show the entry type (Cash Added, Returned, Vendor, Transfer, Cash In, Cash Out) instead of \"undefined\"."
   ]
 }
