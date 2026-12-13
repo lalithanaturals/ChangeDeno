@@ -1,7 +1,8 @@
 {
-  "version": "v1.6.1",
-  "date": "04/12/2026",
+  "version": "v1.7.0",
+  "date": "13/12/2026",
   "notes": [
-    "Recent Cash Entries on the Dashboard now show the entry type (Cash Added, Returned, Vendor, Transfer, Cash In, Cash Out) instead of \"undefined\"."
+    "New themes: CRED NeoPOP Dark and NeoPOP Light (Theme menu in the header) — flat black/white surfaces, 3D 'plunk' buttons and coloured edges, like the Salary Book app.",
+    "Liquid Glass stays the default; your choice is saved on this device."
   ]
 }
